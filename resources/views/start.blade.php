@@ -9,7 +9,7 @@
 <body>
     <main>
     <h1>Rekenchallenge</h1>
-    <button type="button">Start</button> 
+    <a href="/uitleg" class="knop">Start</a>
     </main>
 </body>
 </html>
