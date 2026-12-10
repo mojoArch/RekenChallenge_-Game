@@ -37,12 +37,7 @@
                 Z
                 "
                 >
-              </defs>
-              <use href="#baan" class="baanrand" />
-              <use  href="#baan" class="asfalt" />
-             <use  href="#baan"class="middenlijn" />
-
-             <g id="auto-vorm">
+                <g id="auto-vorm">
              <rect x="-14" y="-16" width="10" height="6" rx="2" fill="#222" />
              <rect x="7" y="-16" width="10" height="6" rx="2" fill="#222" />
              <rect x="-14" y="10" width="10" height="6" rx="2" fill="#222" />
@@ -55,6 +50,39 @@
              <rect x="-3" y="-9" width="13" height="18" rx="3" fill="#29394c" />
              </g>
 
+              </defs>
+              <use href="#baan" class="baanrand" />
+              <use  href="#baan" class="asfalt" />
+             <use  href="#baan"class="middenlijn" />
+             <use
+                id="speler"
+                href="#auto-vorm"
+                color="#00b8d4"
+                transform="translate(400 480) rotate(180)"
+                        />
+
+             <use
+                id="tegenstander-1"
+                href="#auto-vorm"
+                color="#ee69b4"
+                transform="translate(400 530) rotate(180)"
+                        />
+
+             <use
+                 id="tegenstander-2"
+                 href="#auto-vorm"
+                 color="#f5c955"
+                 transform="translate(460 490) rotate(180)"
+                        />
+
+            <use
+                 id="tegenstander-3"
+                 href="#auto-vorm"
+                  color="#a38bf2"
+                 transform="translate(460 530) rotate(180)"
+                  />
+
+             
             </svg>
             </section>
 

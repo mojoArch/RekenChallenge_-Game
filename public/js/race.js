@@ -46,7 +46,10 @@ function rijden(tijd) {
     }
 }
 
-plaatsAuto();
+speler.setAttribute(
+    'transform',
+    'translate(400 490) rotate(180)'
+);
 startKnop.addEventListener('click', function () {
     afstand = 0;
     vorigeTijd = null;
