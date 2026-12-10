@@ -9,6 +9,7 @@
 <body>
     <main class="race">
         <h1>De rekenrace</h1>
+        <button type="button" id="start-race">Start</button>
 
         <div  class="race-indeling">
             <section class="racebaan">
@@ -41,14 +42,14 @@
               <use  href="#baan" class="asfalt" />
              <use  href="#baan"class="middenlijn" />
 
-             <g id="speler" transform="translate(400 490) rotate(180)">
+             <g id="auto-vorm">
              <rect x="-14" y="-16" width="10" height="6" rx="2" fill="#222" />
              <rect x="7" y="-16" width="10" height="6" rx="2" fill="#222" />
              <rect x="-14" y="10" width="10" height="6" rx="2" fill="#222" />
              <rect x="7" y="10" width="10" height="6" rx="2" fill="#222" />
 
    
-             <rect x="-22" y="-12" width="44" height="24" rx="7" fill="#00b8d4" />
+             <rect x="-22" y="-12" width="44" height="24" rx="7" fill="currentColor" />
 
    
              <rect x="-3" y="-9" width="13" height="18" rx="3" fill="#29394c" />
@@ -77,5 +78,6 @@
         </div>
         
     </main>
+    <script src="{{ asset('js/race.js') }}"></script>
 </body>
 </html>
