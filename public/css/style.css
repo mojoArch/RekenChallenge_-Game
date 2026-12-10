@@ -51,3 +51,48 @@ button,
     text-align: left;
     line-height: 1.8;
 }
+main.race{
+    width: 95%;
+    max-width: 1200px;
+}
+.race-indeling{
+    display: grid;
+    grid-template-columns: minmax(0, 1fr)280px;
+    gap: 24px;
+    width: 100%;
+}
+.racebaan{
+    min-height: 420px;
+    background-color: #b9dbb5;
+    border-radius: 20px;
+    padding: 20px;
+}
+.rekenvraag{
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    background-color: #aaa0ef;
+    border-radius: 20px;
+    padding: 24px;
+}
+.rekenvraag h2, 
+.rekenvraag p {
+    margin: 0;
+}
+
+.rekenvraag input {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 12px;
+    font-size: 20px;
+    border: 2px solid #73648c;
+    border-radius: 8px;
+}
+.rekenvraag button {
+    padding: 12px;
+}
+@media (max-width: 750px) {
+    .race-indeling {
+        grid-template-columns: 1fr;
+    }
+}

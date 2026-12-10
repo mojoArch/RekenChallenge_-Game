@@ -10,16 +10,15 @@
     <main class="race">
         <h1>De rekenrace</h1>
 
-        <section class="racebaan">
-            <h2>De racebaan</h2>
-        </section>
+        <div  class="race-indeling">
+            <section class="racebaan">
+              <h2>De racebaan</h2>
+            </section>
 
-        <section class="rekenvraag">
-            <h2>Los de som op</h2>
+            <section class="rekenvraag">
+                <h2>Los te som op</h2>
             <p>7 + 7 = ?</p>
-        </section>
-
-        <label for="antwoord">
+                           <label for="antwoord">
             Jouw antwoord
         </label>
         <input type="text" 
@@ -29,6 +28,9 @@
         pattern="[0-9]+" 
         autocomplete="off"
         >
+            </section>
+
+        </div>
 
         <button type="button"> Antwoord controleren</button>
 
