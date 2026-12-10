@@ -1,27 +1,66 @@
 const baan = document.getElementById('baan');
-const speler = document.getElementById('speler');
+
 const startKnop = document.getElementById('start-race');
 
 const baanLengte = baan.getTotalLength();
 
-let afstand = 0;
+
+const autos = [
+    {
+        element: document.getElementById('speler'),
+        snelheid: 80,
+        startAfstand: 0,
+        afstand: 0,
+        zijwaarts: 20
+    },
+    {
+        element: document.getElementById('tegenstander-1'),
+        snelheid: 75,
+        startAfstand: 0,
+        afstand: 0,
+        zijwaarts: -20,
+    },
+    {
+        element: document.getElementById('tegenstander-2'),
+        snelheid: 78,
+        startAfstand: -60,
+        afstand: -60,
+        zijwaarts: 20
+    },
+    {
+        element: document.getElementById('tegenstander-3'),
+        snelheid: 73,
+        startAfstand: -60,
+        afstand: -60,
+        zijwaarts: -20
+    }
+
+];
+
 let vorigeTijd = null;
+function plaatsAuto(auto) {
+    const positie = (
+        (auto.afstand % baanLengte) + baanLengte
+    ) % baanLengte;
 
-const snelheid = 80;
-
-function plaatsAuto() {
-    const punt = baan.getPointAtLength(afstand);
+    const punt = baan.getPointAtLength(positie);
     const volgendPunt = baan.getPointAtLength(
-        (afstand + 1) % baanLengte
+        (positie + 1) % baanLengte
     );
+
     const hoek = Math.atan2(
         volgendPunt.y - punt.y,
         volgendPunt.x - punt.x
-    ) * 180 / Math.PI;
-    
-    speler.setAttribute(
+    );
+
+    const x = punt.x - Math.sin(hoek) * auto.zijwaarts;
+    const y = punt.y + Math.cos(hoek) * auto.zijwaarts;
+
+    const graden = hoek * 180 / Math.PI;
+
+    auto.element.setAttribute(
         'transform',
-        `translate(${punt.x} ${punt.y}) rotate(${hoek})`
+        `translate(${x} ${y}) rotate(${graden})`
     );
 }
 
@@ -29,40 +68,52 @@ function rijden(tijd) {
     if (vorigeTijd === null) {
         vorigeTijd = tijd;
     }
-    const seconden = Math.min((tijd - vorigeTijd) / 1000, 0.1 );
+
+    const seconden = Math.min(
+        (tijd - vorigeTijd) / 1000,
+        0.1
+    );
+
     vorigeTijd = tijd;
 
-    afstand = Math.min(
-        afstand + snelheid * seconden, 
-        baanLengte
-    );
-    plaatsAuto();
+    autos.forEach(function (auto) {
+        auto.afstand = Math.min(
+            auto.afstand + auto.snelheid * seconden,
+            baanLengte
+        );
 
-    if(afstand < baanLengte) {
-        requestAnimationFrame(rijden);
-    } else {
+        plaatsAuto(auto);
+    });
+
+    const iedereenKlaar = autos.every(function (auto) {
+        return auto.afstand >= baanLengte;
+    });
+
+    if (iedereenKlaar) {
         startKnop.disabled = false;
-        startKnop.textContent = 'Opniew :0';
+        startKnop.textContent = 'Opnieuw racen';
+    } else {
+        requestAnimationFrame(rijden);
+
     }
 }
 
-speler.setAttribute(
-    'transform',
-    'translate(400 490) rotate(180)'
-);
+autos.forEach(plaatsAuto);
+
 startKnop.addEventListener('click', function () {
-    afstand = 0;
+
     vorigeTijd = null;
+
+    autos.forEach(function (auto) {
+        auto.afstand = auto.startAfstand;
+        plaatsAuto(auto);
+    });
+
     startKnop.disabled = true;
-    startKnop.textContent = 'Ladies en Gentlemen, een momentje aub';
-     
-plaatsAuto();
-requestAnimationFrame(rijden);
+    startKnop.textContent = 'Race bezig...';
+
+    requestAnimationFrame(rijden);
+
 });
-
-
-
-
-
 
 
