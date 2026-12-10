@@ -10,6 +10,9 @@
     <main class="race">
         <h1>De rekenrace</h1>
         <button type="button" id="start-race">Start</button>
+        <p id="race-status" aria-live="polite">
+            READY?!
+        </p>
 
         <div  class="race-indeling">
             <section class="racebaan">
@@ -36,7 +39,7 @@
                 C 540 495, 470 510, 400 510
                 Z
                 "
-                >
+                />
                 <g id="auto-vorm">
              <rect x="-14" y="-16" width="10" height="6" rx="2" fill="#222" />
              <rect x="7" y="-16" width="10" height="6" rx="2" fill="#222" />
@@ -88,7 +91,7 @@
 
             <section class="rekenvraag">
                 <h2>Los te som op</h2>
-            <p>7 + 7 = ?</p>
+            <p id="som">7 + 7 = ?</p>
                            <label for="antwoord">
             Jouw antwoord
         </label>
@@ -99,7 +102,9 @@
         pattern="[0-9]+" 
         autocomplete="off"
         >
-            <button type="button"> Antwoord controleren</button>
+            <button type="button" id="controleer"> Antwoord controleren</button>
+
+            <p id="feedback" aria-live="polite"></p>
 
             </section>
 
