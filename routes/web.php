@@ -8,4 +8,7 @@ Route::get('/', function () {
 
 Route::get('/uitleg', function () {
     return view('uitleg');
-}); 
+});
+Route::get('race', function() {
+    return view('race');
+});

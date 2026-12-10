@@ -16,6 +16,7 @@
             <li>Veel speel plezier!!</li>
         </ul>
         <a href="/" class="knop">Terug naar start</a>
+        <a href="/race" class="knop">Begin de race</a>
     </main>
 </body>
 </html>
