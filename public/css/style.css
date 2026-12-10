@@ -96,3 +96,26 @@ main.race{
         grid-template-columns: 1fr;
     }
 }
+.circuit{
+    display: block;
+    width: 100%;
+    height: auto;
+}
+.circuit use {
+    fill: none;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+.baanrand{
+    stroke: #fff4ed;
+    stroke-width: 98;
+}
+.asfalt{
+    stroke: #454357;
+    stroke-width: 82;
+}
+.middenlijn{
+    stroke: #c3bdd1;
+    stroke-width: 2;
+    stroke-dasharray: 14 16;
+}
