@@ -3,9 +3,9 @@ const startKnop = document.getElementById('start-race');
 const baanLengte = baan.getTotalLength()
 const RaceStatus = document.getElementById('race-status');
 const somTekst = document.getElementById('som');
-const antwoordVeld = document/getElementById('antwooord');
-const controleerKnop = document/getElementById('controleer');
-const feedback = document/getElementById('feedback');
+const antwoordVeld = document.getElementById('antwoord');
+const controleerKnop = document.getElementById('controleer');
+const feedback = document.getElementById('feedback');
 
 let juistAntwoord = 14;
 let raceActief = false;
@@ -16,7 +16,7 @@ const autos = [
     {
         element: document.getElementById('speler'),
         naam: ('jij'),
-        snelheid: 80,
+        snelheid: 65,
         startAfstand: 0,
         afstand: 0,
         zijwaarts: 20
@@ -90,18 +90,25 @@ function rijden(tijd) {
     vorigeTijd = tijd;
 
     autos.forEach(function (auto) {
-        auto.afstand = Math.min(
-            auto.afstand + auto.snelheid * seconden,
-            baanLengte
-        );
+        let huidigeSnelheid = auto.snelheid;
 
-        plaatsAuto(auto);
+        if (auto === autos[0] && tijd < boostTot) {
+            huidigeSnelheid *= 1.8;
+        }
+        
+    auto.afstand = Math.min(
+        auto.afstand + huidigeSnelheid * seconden,
+        baanLengte
+    );
+
+    plaatsAuto(auto);
     });
 
     const winnaar = autos.find(function (auto) {
         return auto.afstand >= baanLengte;
     });
     if (winnaar) {
+        raceActief = false;
         RaceStatus.textContent = winnaar.naam + '  heeft gewonnen!';
         startKnop.disabled = false;
         startKnop.textContent = 'Opnieuw';
@@ -116,6 +123,13 @@ autos.forEach(plaatsAuto);
 startKnop.addEventListener('click', function () {
 
     vorigeTijd = null;
+    raceActief = true;
+    boostTot = 0;
+    feedback.textContent = '';
+    RaceStatus.textContent = 'De race is begonnen!';
+    nieuweSom();
+    antwoordVeld.focus();
+
 
     autos.forEach(function (auto) {
         auto.afstand = auto.startAfstand;
@@ -130,7 +144,7 @@ startKnop.addEventListener('click', function () {
 });
 
 function nieuweSom() {
-    const getal1 = Math.floor(Math.Random() * 15) + 1;
+    const getal1 = Math.floor(Math.random() * 15) + 1;
     const getal2 = Math.floor(Math.random() * 15) + 1;
 
     juistAntwoord = getal1 + getal2;
@@ -157,3 +171,16 @@ function controleerAntwoord() {
     nieuweSom();
     antwoordVeld.focus();
 }
+
+controleerKnop.addEventListener('click', controleerAntwoord);
+
+antwoordVeld.addEventListener('keydown', function (event){
+    if (event.key == 'Enter'){
+        event.preventDefault();
+        controleerAntwoord();
+    }
+});
+
+antwoordVeld.addEventListener('input', function () {
+    antwoordVeld.value = antwoordVeld.value.replace(/[^0-9]/g, '');
+});
